@@ -16,6 +16,15 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// API health check
+app.get("/", (_req, res) => {
+  return res.status(200).json({
+    success: true,
+    message: "EventHive API is running successfully",
+    version: "v1",
+  });
+});
+
 // API routes
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/events", eventRoutes);
