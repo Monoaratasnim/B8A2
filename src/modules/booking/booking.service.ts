@@ -62,13 +62,13 @@ const createBooking = async (
         total_price,
         status
       )
-      VALUES (
-        $1,
-        $2,
-        $3,
-        $4 * $3,
-        'confirmed'
-      )
+   VALUES (
+  $1,
+  $2,
+  $3,
+  $4::numeric * $3::integer,
+  'confirmed'
+)
       RETURNING *`,
       [
         event.id,
