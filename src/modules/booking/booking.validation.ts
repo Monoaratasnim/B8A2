@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 
 export const createBookingSchema = z.object({
@@ -5,7 +6,7 @@ export const createBookingSchema = z.object({
   tickets_booked: z
     .number()
     .int()
-    .positive("Tickets booked must be greater than 0"),
+    .min(1, "Must be at least 1"),
 });
 
 export const bookingIdSchema = z.object({

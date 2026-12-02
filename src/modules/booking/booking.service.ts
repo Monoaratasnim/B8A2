@@ -95,16 +95,16 @@ const getMyBookings = async (
   const result = await pool.query<BookingWithEvent>(
     `SELECT
       b.id,
-      b.tickets_booked,
-      b.total_price,
-      b.status,
-      b.created_at,
       json_build_object(
         'id', e.id,
         'title', e.title,
         'date', e.date,
         'location', e.location
-      ) AS event
+      ) AS event,
+      b.tickets_booked,
+      b.total_price,
+      b.status,
+      b.created_at
      FROM bookings b
      INNER JOIN events e ON b.event_id = e.id
      WHERE b.attendee_id = $1
@@ -114,6 +114,7 @@ const getMyBookings = async (
 
   return result.rows;
 };
+
 
 const cancelBooking = async (
   bookingId: number,

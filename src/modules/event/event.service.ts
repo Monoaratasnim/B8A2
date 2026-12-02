@@ -62,17 +62,29 @@ const getAllEvents = async (search?: string): Promise<EventRecord[]> => {
   return result.rows;
 };
 
+
 const getEventById = async (
   eventId: number
 ): Promise<EventWithOrganizer> => {
   const result = await pool.query<EventWithOrganizer>(
     `SELECT
-      e.*,
+      e.id,
+      e.title,
+      e.description,
+      e.category,
+      e.date,
+      e.location,
+      e.total_seats,
+      e.available_seats,
+      e.price,
+      e.organizer_id,
       json_build_object(
         'id', u.id,
         'name', u.name,
         'email', u.email
-      ) AS organizer
+      ) AS organizer,
+      e.created_at,
+      e.updated_at
      FROM events e
      INNER JOIN users u ON e.organizer_id = u.id
      WHERE e.id = $1`,
