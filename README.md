@@ -4,7 +4,7 @@ A RESTful backend for an event management and ticket booking platform. EventHive
 
 ## Project Links
 
-- **Live API:** https://b8-a2-inky.vercel.app/
+- **Live Deployment:** https://b8-a2-inky.vercel.app/
 - **GitHub Repository:** https://github.com/Monoaratasnim/B8A2
 - **Interview Video:** https://drive.google.com/file/d/17H_NuLffNI8lB0xqYVCTIDgYdqIHl6te/view?usp=sharing
 
